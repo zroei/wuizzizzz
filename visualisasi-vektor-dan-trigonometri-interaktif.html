@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Vektor & Trigonometri - Fisika Kelas X</title>
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan estetika modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Kustomisasi slider agar nyaman disentuh di HP maupun desktop */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #4f46e5;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* Animasi halus perpindahan tab */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Aplikasi -->
+    <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-5 sm:py-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wide mb-1.5">
+                        🚀 Fisika Kelas X • Bahasa Simpel
+                    </span>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
+                        Lab Visual Vektor & Sin-Cos-Tan
+                    </h1>
+                </div>
+                <p class="text-xs sm:text-sm text-blue-100 max-w-xs">
+                    Geser sudutnya, lihat bayangannya, dan pahami rumusnya tanpa perlu pusing!
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigasi Tab Utama -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-5xl mx-auto px-2 sm:px-4">
+            <div class="grid grid-cols-3 gap-1 sm:gap-2 py-2" role="tablist">
+                <button id="btn-tab-1" onclick="switchTab(1)" role="tab" aria-selected="true"
+                    class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+                    <span class="text-base">🧭</span>
+                    <span class="text-center leading-tight">1. Vektor & Sudut θ</span>
+                </button>
+                <button id="btn-tab-2" onclick="switchTab(2)" role="tab" aria-selected="false"
+                    class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    <span class="text-base">📐</span>
+                    <span class="text-center leading-tight">2. Segitiga Sin-Cos-Tan</span>
+                </button>
+                <button id="btn-tab-3" onclick="switchTab(3)" role="tab" aria-selected="false"
+                    class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    <span class="text-base">🧠</span>
+                    <span class="text-center leading-tight">3. Tabel & Trik Hafal</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: SIMULASI PENGURAIAN VEKTOR (SUMBU X DAN Y) & SUDUT THETA (θ) -->
+        <!-- =================================================================== -->
+        <section id="panel-tab-1" class="tab-panel space-y-6">
+            <!-- Kartu Penjelasan Dinamis Bahasa Bayi -->
+            <div id="vector-story-box" class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-sm transition-all">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl sm:text-3xl mt-0.5" id="vector-story-emoji">💡</span>
+                    <div>
+                        <h2 class="font-heading font-bold text-amber-900 text-sm sm:text-base">
+                            Apa yang terjadi saat sudut θ = <span id="story-angle-title">37°</span>?
+                        </h2>
+                        <p id="vector-story-text" class="text-slate-700 text-xs sm:text-sm mt-1 leading-relaxed">
+                            Gaya miring ke kanan atas! Karena miring, tenaganya terbagi dua: sebagian menarik ke samping kanan (<strong>Fx</strong>) dan sebagian mengangkat ke atas (<strong>Fy</strong>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Kiri: Kanvas Kartesius Interaktif -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Bidang Kartesius (X & Y)</span>
+                        <div class="flex items-center gap-3 text-xs font-semibold">
+                            <span class="flex items-center gap-1 text-emerald-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> F Utama</span>
+                            <span class="flex items-center gap-1 text-blue-600"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span> Fx (Cos)</span>
+                            <span class="flex items-center gap-1 text-rose-600"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Fy (Sin)</span>
+                        </div>
+                    </div>
+
+                    <!-- Wadah Kanvas Responsif -->
+                    <div id="vector-canvas-container" class="w-full aspect-[4/3] sm:aspect-[16/11] bg-slate-50 rounded-xl border border-slate-200 relative overflow-hidden">
+                        <canvas id="vectorCanvas" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Tombol Cepat Sudut Penting -->
+                    <div class="mt-3 pt-3 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-slate-500 block mb-2">Coba Klik Sudut Cepat:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setVectorAngle(0)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">0° (Lurus Kanan)</button>
+                            <button onclick="setVectorAngle(30)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">30°</button>
+                            <button onclick="setVectorAngle(37)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">37°</button>
+                            <button onclick="setVectorAngle(45)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">45° (Seimbang)</button>
+                            <button onclick="setVectorAngle(60)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">60°</button>
+                            <button onclick="setVectorAngle(90)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">90° (Tegak Lurus)</button>
+                            <button onclick="setVectorAngle(120)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">120° (Ke Kiri)</button>
+                            <button onclick="setVectorAngle(180)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-bold transition">180° (Berlawanan)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kontrol & Hasil Perhitungan -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Panel Slider Kontrol -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+                        <h3 class="font-heading font-bold text-slate-800 text-base">🎛️ Atur Gaya & Kemiringan</h3>
+
+                        <!-- Slider Besar Gaya F -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="forceSlider" class="text-xs sm:text-sm font-semibold text-slate-700">Besar Gaya Utama (F)</label>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm">
+                                    <span id="forceValDisplay">10</span> N
+                                </span>
+                            </div>
+                            <input type="range" id="forceSlider" min="5" max="25" step="1" value="10" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>5 N (Kecil)</span>
+                                <span>15 N</span>
+                                <span>25 N (Kuat)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider Sudut Theta -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="angleSlider" class="text-xs sm:text-sm font-semibold text-slate-700">Sudut Kemiringan (θ)</label>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-sm">
+                                    <span id="angleValDisplay">37</span>°
+                                </span>
+                            </div>
+                            <input type="range" id="angleSlider" min="0" max="180" step="1" value="37" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0° (Datar)</span>
+                                <span>90° (Tegak)</span>
+                                <span>180° (Balik Arah)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Hasil Proyeksi Sumbu X dan Y -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-heading font-bold text-slate-800 text-base">📊 Bayangan di Sumbu X & Y</h3>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Samping COS, Depan SIN</span>
+                        </div>
+
+                        <!-- Kotak Fx -->
+                        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-700 uppercase">Sumbu X (Samping Sudut)</span>
+                                    <p class="text-xs text-blue-600 mt-0.5">Fx = F × cos(<span class="sync-angle">37</span>°)</p>
+                                </div>
+                                <div class="text-right">
+                                    <span id="fxResult" class="text-lg sm:text-xl font-extrabold text-blue-800">7.99 N</span>
+                                </div>
+                            </div>
+                            <p id="fxNote" class="text-[11px] text-blue-700/80 mt-1.5">Arah: Ke Kanan (+)</p>
+                        </div>
+
+                        <!-- Kotak Fy -->
+                        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-rose-700 uppercase">Sumbu Y (Depan Sudut)</span>
+                                    <p class="text-xs text-rose-600 mt-0.5">Fy = F × sin(<span class="sync-angle">37</span>°)</p>
+                                </div>
+                                <div class="text-right">
+                                    <span id="fyResult" class="text-lg sm:text-xl font-extrabold text-rose-800">6.02 N</span>
+                                </div>
+                            </div>
+                            <p id="fyNote" class="text-[11px] text-rose-700/80 mt-1.5">Arah: Ke Atas (+)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: VISUALISASI SEGITIGA SIKU-SIKU (SIN DEMI, COS SAMI, TAN DESA) -->
+        <!-- =================================================================== -->
+        <section id="panel-tab-2" class="tab-panel hidden space-y-6">
+            <!-- Banner Konsep -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 sm:p-5">
+                <h2 class="font-heading font-bold text-indigo-950 text-base sm:text-lg">
+                    👀 Bayangkan Kamu Berdiri di Sudut θ (Mata Pengamat)!
+                </h2>
+                <p class="text-xs sm:text-sm text-indigo-800 mt-1 leading-relaxed">
+                    Sin, Cos, dan Tan itu cuma <strong>perbandingan panjang 2 sisi</strong> pada segitiga siku-siku. Lihat arah pandangan mata pengamat di pojok kiri bawah:
+                </p>
+                <div class="grid grid-cols-3 gap-2 mt-3">
+                    <div class="bg-white rounded-xl p-2.5 border border-rose-200 text-center">
+                        <span class="block text-xs font-extrabold text-rose-600">SIN = DE / MI</span>
+                        <span class="text-[11px] text-slate-600">Depan ÷ Miring</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-blue-200 text-center">
+                        <span class="block text-xs font-extrabold text-blue-600">COS = SA / MI</span>
+                        <span class="text-[11px] text-slate-600">Samping ÷ Miring</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-purple-200 text-center">
+                        <span class="block text-xs font-extrabold text-purple-600">TAN = DE / SA</span>
+                        <span class="text-[11px] text-slate-600">Depan ÷ Samping</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kanvas Segitiga Siku-Siku -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Segitiga Siku-Siku Interaktif</span>
+                        <div class="flex items-center gap-3 text-xs font-bold">
+                            <span class="text-rose-600">● DEPAN</span>
+                            <span class="text-blue-600">● SAMPING</span>
+                            <span class="text-emerald-600">● MIRING</span>
+                        </div>
+                    </div>
+
+                    <div id="tri-canvas-container" class="w-full aspect-[4/3] sm:aspect-[16/11] bg-slate-50 rounded-xl border border-slate-200 relative overflow-hidden">
+                        <canvas id="triangleCanvas" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Pilih Sudut Istimewa -->
+                    <div class="mt-3 pt-3 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-slate-500 block mb-2">Pilih Sudut Istimewa Ujian:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setTriAngle(0)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-xs font-bold transition">0°</button>
+                            <button onclick="setTriAngle(30)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-xs font-bold transition">30°</button>
+                            <button onclick="setTriAngle(37)" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-500 hover:text-white text-xs font-bold transition">37° (3-4-5)</button>
+                            <button onclick="setTriAngle(45)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-xs font-bold transition">45°</button>
+                            <button onclick="setTriAngle(53)" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-500 hover:text-white text-xs font-bold transition">53° (3-4-5)</button>
+                            <button onclick="setTriAngle(60)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-xs font-bold transition">60°</button>
+                            <button onclick="setTriAngle(90)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-xs font-bold transition">90°</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol & Kalkulator Rasio -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="triAngleSlider" class="text-sm font-bold text-slate-800">Geser Sudut Pandang (θ)</label>
+                            <span class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-extrabold text-sm">
+                                <span id="triAngleDisplay">37</span>°
+                            </span>
+                        </div>
+                        <input type="range" id="triAngleSlider" min="0" max="90" step="1" value="37" class="w-full">
+                        <p id="triHintText" class="text-xs text-slate-600 mt-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                            💡 Sudut 37° adalah pasangan segitiga keramat Fisika dengan perbandingan sisi <strong>Depan = 3, Samping = 4, Miring = 5</strong>!
+                        </p>
+                    </div>
+
+                    <!-- Kartu Hasil Sin, Cos, Tan -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                        <h3 class="font-heading font-bold text-slate-800 text-base">🧮 Perbandingan Sisi Otomatis</h3>
+
+                        <!-- SIN -->
+                        <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-rose-700">SIN (<span class="tri-sync-angle">37</span>°) = DEMI</span>
+                                <p id="sinFormulaDetail" class="text-xs text-slate-600 mt-0.5">Depan (3.0) ÷ Miring (5.0)</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="sinValResult" class="text-lg font-extrabold text-rose-700">0.60</span>
+                                <span id="sinFracResult" class="block text-[11px] font-bold text-rose-500">atau 3/5</span>
+                            </div>
+                        </div>
+
+                        <!-- COS -->
+                        <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-blue-700">COS (<span class="tri-sync-angle">37</span>°) = SAMI</span>
+                                <p id="cosFormulaDetail" class="text-xs text-slate-600 mt-0.5">Samping (4.0) ÷ Miring (5.0)</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="cosValResult" class="text-lg font-extrabold text-blue-700">0.80</span>
+                                <span id="cosFracResult" class="block text-[11px] font-bold text-blue-500">atau 4/5</span>
+                            </div>
+                        </div>
+
+                        <!-- TAN -->
+                        <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-purple-700">TAN (<span class="tri-sync-angle">37</span>°) = DESA</span>
+                                <p id="tanFormulaDetail" class="text-xs text-slate-600 mt-0.5">Depan (3.0) ÷ Samping (4.0)</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="tanValResult" class="text-lg font-extrabold text-purple-700">0.75</span>
+                                <span id="tanFracResult" class="block text-[11px] font-bold text-purple-500">atau 3/4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: TABEL SUDUT ISTIMEWA INTERAKTIF & TRIK HAFALAN KILAT          -->
+        <!-- =================================================================== -->
+        <section id="panel-tab-3" class="tab-panel hidden space-y-6">
+            <!-- Header Kontrol Mode Hafalan -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-heading font-bold text-slate-900 text-base sm:text-lg">
+                        🎯 Tabel Sudut Istimewa Lengkap (Fisika & Matematika)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        Termasuk sudut <strong>37°</strong> dan <strong>53°</strong> yang wajib keluar di soal Vektor & Kinematika!
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="toggleMemoryBtn" onclick="toggleMemoryMode()"
+                        class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white shadow-sm">
+                        <span id="memoryBtnIcon">🙈</span>
+                        <span id="memoryBtnText">Aktifkan Mode Hafalan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Instruksi Mode Hafalan (Muncul saat aktif) -->
+            <div id="memoryBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between">
+                <span>🧠 <strong>Mode Hafalan Aktif!</strong> Tebak dulu nilainya di kepala, lalu <strong>klik kotak tanda tanya (?)</strong> untuk membuka jawabannya.</span>
+                <button onclick="revealAllCells()" class="underline font-bold text-amber-800 hover:text-amber-950 ml-3 shrink-0">Buka Semua</button>
+            </div>
+
+            <!-- Tabel Sudut Istimewa Responsif -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="bg-slate-800 text-white text-xs sm:text-sm">
+                                <th class="py-3.5 px-3 text-left font-bold bg-slate-900 sticky left-0 z-10">Fungsi</th>
+                                <th class="py-3.5 px-2 font-bold">0°</th>
+                                <th class="py-3.5 px-2 font-bold">30°</th>
+                                <th class="py-3.5 px-2 font-bold bg-amber-600/90 text-white">37° ★</th>
+                                <th class="py-3.5 px-2 font-bold">45°</th>
+                                <th class="py-3.5 px-2 font-bold bg-amber-600/90 text-white">53° ★</th>
+                                <th class="py-3.5 px-2 font-bold">60°</th>
+                                <th class="py-3.5 px-2 font-bold">90°</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trigTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm font-semibold">
+                            <!-- Diisi oleh JavaScript agar interaktif -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-50 px-4 py-2.5 text-[11px] text-slate-500 border-t border-slate-200 flex flex-wrap justify-between gap-2">
+                    <span>★ Sudut 37° dan 53° berasal dari segitiga Pythagoras 3 - 4 - 5.</span>
+                    <span>Geser tabel ke samping jika menggunakan layar HP kecil ↔️</span>
+                </div>
+            </div>
+
+            <!-- Trik Hafalan Kilat (Pola Akar 0 sampai 4) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Trik 1: Pola SIN -->
+                <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 font-extrabold flex items-center justify-center mb-3 text-base">1</div>
+                    <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-1.5">
+                        Trik SIN: Pola Akar 0 → 4
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Untuk sudut dasar (0°, 30°, 45°, 60°, 90°), cukup hitung akar dari <strong>0 sampai 4</strong> lalu dibagi 2:
+                    </p>
+                    <div class="bg-rose-50 rounded-xl p-3 text-xs font-mono text-rose-900 space-y-1">
+                        <div>• 0° &nbsp;→ ½√0 = <strong>0</strong></div>
+                        <div>• 30° → ½√1 = <strong>½</strong></div>
+                        <div>• 45° → ½√2 = <strong>½√2</strong></div>
+                        <div>• 60° → ½√3 = <strong>½√3</strong></div>
+                        <div>• 90° → ½√4 = <strong>1</strong></div>
+                    </div>
+                </div>
+
+                <!-- Trik 2: Pola COS -->
+                <div class="bg-white rounded-2xl border border-blue-200 p-5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-extrabold flex items-center justify-center mb-3 text-base">2</div>
+                    <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-1.5">
+                        Trik COS: Tinggal Dibalik!
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Gak usah ngafal ulang! Nilai <strong>COS</strong> adalah kebalikan urutan <strong>SIN</strong> dari kanan ke kiri (Akar 4 → 0):
+                    </p>
+                    <div class="bg-blue-50 rounded-xl p-3 text-xs font-mono text-blue-900 space-y-1">
+                        <div>• 0° &nbsp;→ ½√4 = <strong>1</strong></div>
+                        <div>• 30° → ½√3 = <strong>½√3</strong></div>
+                        <div>• 45° → ½√2 = <strong>½√2</strong></div>
+                        <div>• 60° → ½√1 = <strong>½</strong></div>
+                        <div>• 90° → ½√0 = <strong>0</strong></div>
+                    </div>
+                </div>
+
+                <!-- Trik 3: Sudut Keramat Fisika 37 & 53 -->
+                <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center mb-3 text-base">3</div>
+                    <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mb-1.5">
+                        Sudut Spesial Fisika: 37° & 53°
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Ingat angka <strong>0,6 (3/5)</strong> dan <strong>0,8 (4/5)</strong>. Sudut lebih kecil (37°) nilai sin-nya lebih kecil:
+                    </p>
+                    <div class="bg-amber-50 rounded-xl p-3 text-xs text-amber-950 space-y-1.5">
+                        <div>• <strong>sin 37°</strong> = 0,6 (3/5) &nbsp;|&nbsp; <strong>cos 37°</strong> = 0,8 (4/5)</div>
+                        <div>• <strong>sin 53°</strong> = 0,8 (4/5) &nbsp;|&nbsp; <strong>cos 53°</strong> = 0,6 (3/5)</div>
+                        <div class="text-[11px] text-amber-800 pt-1 border-t border-amber-200">
+                            💡 Tip: 37° + 53° = 90°, jadi nilai sin dan cos-nya tinggal tukaran!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500">
+            Alat Bantu Belajar Interaktif Fisika Kelas X • Konsep Vektor & Trigonometri Dasar
+        </div>
+    </footer>
+
+    <!-- Logika JavaScript Interaktif -->
+    <script>
+        // ==========================================
+        // 1. MANAJEMEN NAVIGASI TAB
+        // ==========================================
+        let currentTab = 1;
+
+        function switchTab(tabIndex) {
+            currentTab = tabIndex;
+            // Sembunyikan semua panel & reset tombol
+            for (let i = 1; i <= 3; i++) {
+                const panel = document.getElementById(`panel-tab-${i}`);
+                const btn = document.getElementById(`btn-tab-${i}`);
+                if (i === tabIndex) {
+                    panel.classList.remove('hidden');
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                    btn.setAttribute('aria-selected', 'true');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                    btn.setAttribute('aria-selected', 'false');
+                }
+            }
+
+            // Render ulang kanvas saat tab dibuka agar ukurannya pas
+            if (tabIndex === 1) {
+                resizeVectorCanvas();
+            } else if (tabIndex === 2) {
+                resizeTriangleCanvas();
+            }
+        }
+
+        // ==========================================
+        // 2. LOGIKA TAB 1: SIMULASI VEKTOR (X & Y)
+        // ==========================================
+        const vectorCanvas = document.getElementById('vectorCanvas');
+        const vCtx = vectorCanvas.getContext('2d');
+        const forceSlider = document.getElementById('forceSlider');
+        const angleSlider = document.getElementById('angleSlider');
+
+        let vecForce = 10;
+        let vecAngle = 37;
+
+        function setVectorAngle(deg) {
+            angleSlider.value = deg;
+            updateVectorSimulation();
+        }
+
+        function updateVectorSimulation() {
+            vecForce = parseFloat(forceSlider.value);
+            vecAngle = parseFloat(angleSlider.value);
+
+            // Update teks angka tampilan
+            document.getElementById('forceValDisplay').textContent = vecForce;
+            document.getElementById('angleValDisplay').textContent = vecAngle;
+            document.getElementById('story-angle-title').textContent = `${vecAngle}°`;
+            document.querySelectorAll('.sync-angle').forEach(el => el.textContent = vecAngle);
+
+            // Hitung komponen Fx dan Fy
+            const rad = (vecAngle * Math.PI) / 180;
+            // Hindari angka sangat kecil seperti 6.12e-17 pada cos(90) atau sin(180)
+            let fx = vecForce * Math.cos(rad);
+            let fy = vecForce * Math.sin(rad);
+            if (Math.abs(fx) < 1e-10) fx = 0;
+            if (Math.abs(fy) < 1e-10) fy = 0;
+
+            document.getElementById('fxResult').textContent = `${fx.toFixed(2)} N`;
+            document.getElementById('fyResult').textContent = `${fy.toFixed(2)} N`;
+
+            // Update catatan arah Fx dan Fy
+            const fxNote = document.getElementById('fxNote');
+            if (fx > 0.01) {
+                fxNote.textContent = 'Arah: Ke Kanan (+) — Mendorong mendatar ke depan';
+            } else if (fx < -0.01) {
+                fxNote.textContent = 'Arah: Ke Kiri (-) — Berbalik mendorong ke belakang!';
+            } else {
+                fxNote.textContent = 'Arah: Nol (0) — Tidak ada tarikan ke samping sama sekali';
+            }
+
+            const fyNote = document.getElementById('fyNote');
+            if (fy > 0.01) {
+                fyNote.textContent = 'Arah: Ke Atas (+) — Mengangkat ke atas';
+            } else {
+                fyNote.textContent = 'Arah: Nol (0) — Tidak ada tarikan ke atas sama sekali';
+            }
+
+            // Update penjelasan bahasa sederhana dinamis
+            updateVectorStory(vecAngle);
+
+            // Gambar ulang kanvas
+            drawVectorCanvas(vecForce, vecAngle, fx, fy);
+        }
+
+        function updateVectorStory(deg) {
+            const emojiEl = document.getElementById('vector-story-emoji');
+            const textEl = document.getElementById('vector-story-text');
+
+            if (deg === 0) {
+                emojiEl.textContent = '➡️';
+                textEl.innerHTML = 'Saat <strong>θ = 0°</strong>, panah lurus mendatar ke kanan! Semua tenaga dipakai ke samping (<strong>Fx maksimal = F</strong>), dan tidak ada tenaga yang mengangkat ke atas (<strong>Fy = 0</strong>).';
+            } else if (deg > 0 && deg < 45) {
+                emojiEl.textContent = '↗️';
+                textEl.innerHTML = 'Sudutnya masih landai! Tenaga tarikan lebih banyak lari ke samping kanan (<strong>Fx lebih besar</strong>) daripada mengangkat ke atas (<strong>Fy lebih kecil</strong>).';
+            } else if (deg === 45) {
+                emojiEl.textContent = '⚖️';
+                textEl.innerHTML = 'Saat <strong>θ = 45°</strong>, kemiringannya pas di tengah-tengah! Tenaga ke samping (<strong>Fx</strong>) dan tenaga ke atas (<strong>Fy</strong>) sama persis besarnya.';
+            } else if (deg > 45 && deg < 90) {
+                emojiEl.textContent = '🚀';
+                textEl.innerHTML = 'Sudutnya makin curam ke atas! Sekarang tenaga lebih banyak dipakai untuk mengangkat ke atas (<strong>Fy lebih besar</strong>) daripada menarik ke samping (<strong>Fx lebih kecil</strong>).';
+            } else if (deg === 90) {
+                emojiEl.textContent = '⬆️';
+                textEl.innerHTML = 'Saat <strong>θ = 90°</strong> (tegak lurus huruf L), semua tenaga lurus ke atas (<strong>Fy maksimal = F</strong>). Tenaga ke samping habis tak tersisa (<strong>Fx = 0</strong>)!';
+            } else if (deg > 90 && deg < 180) {
+                emojiEl.textContent = '↖️';
+                textEl.innerHTML = 'Sudutnya lewat dari 90° (tumpul)! Panah condong ke <strong>kiri atas</strong>, makanya nilai <strong>Fx berubah jadi negatif (-)</strong> karena arahnya berbalik ke kiri.';
+            } else if (deg === 180) {
+                emojiEl.textContent = '⬅️';
+                textEl.innerHTML = 'Saat <strong>θ = 180°</strong>, panah berbalik arah lurus ke kiri! Semua tenaga menarik ke kiri (<strong>Fx = -F</strong>) dan tidak ada tenaga ke atas (<strong>Fy = 0</strong>).';
+            }
+        }
+
+        function resizeVectorCanvas() {
+            const container = document.getElementById('vector-canvas-container');
+            if (!container || container.clientWidth === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            vectorCanvas.width = container.clientWidth * dpr;
+            vectorCanvas.height = container.clientHeight * dpr;
+            vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateVectorSimulation();
+        }
+
+        function drawArrow(ctx, fromX, fromY, toX, toY, color, lineWidth = 3, isDashed = false) {
+            const dx = toX - fromX;
+            const dy = toY - fromY;
+            const len = Math.hypot(dx, dy);
+            if (len < 2) return;
+
+            const headLen = Math.min(12, len * 0.35);
+            const angle = Math.atan2(dy, dx);
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = lineWidth;
+            if (isDashed) ctx.setLineDash([5, 5]);
+
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+
+            // Kepala panah solid
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawVectorCanvas(F, deg, fx, fy) {
+            const w = vectorCanvas.width / (window.devicePixelRatio || 1);
+            const h = vectorCanvas.height / (window.devicePixelRatio || 1);
+            vCtx.clearRect(0, 0, w, h);
+
+            // Titik pusat koordinat (0,0) di bagian tengah bawah agar muat 0° sampai 180°
+            const originX = w * 0.5;
+            const originY = h * 0.80;
+
+            // Skala piksel per Newton
+            const maxRadius = Math.min(w * 0.42, h * 0.68);
+            const scale = maxRadius / 25; // 25 N adalah nilai maksimum slider
+
+            // 1. Gambar Grid Latar Tipis
+            vCtx.strokeStyle = '#e2e8f0';
+            vCtx.lineWidth = 1;
+            const step = 25;
+            for (let x = originX % step; x < w; x += step) {
+                vCtx.beginPath();
+                vCtx.moveTo(x, 0);
+                vCtx.lineTo(x, h);
+                vCtx.stroke();
+            }
+            for (let y = originY % step; y < h; y += step) {
+                vCtx.beginPath();
+                vCtx.moveTo(0, y);
+                vCtx.lineTo(w, y);
+                vCtx.stroke();
+            }
+
+            // 2. Gambar Setengah Lingkaran Busur Derajat Panduan
+            vCtx.save();
+            vCtx.strokeStyle = '#cbd5e1';
+            vCtx.setLineDash([4, 4]);
+            vCtx.beginPath();
+            vCtx.arc(originX, originY, F * scale, Math.PI, 0, false);
+            vCtx.stroke();
+            vCtx.restore();
+
+            // 3. Gambar Sumbu Utama X dan Y
+            vCtx.strokeStyle = '#64748b';
+            vCtx.lineWidth = 1.5;
+            // Sumbu X
+            vCtx.beginPath();
+            vCtx.moveTo(20, originY);
+            vCtx.lineTo(w - 20, originY);
+            vCtx.stroke();
+            // Sumbu Y
+            vCtx.beginPath();
+            vCtx.moveTo(originX, 20);
+            vCtx.lineTo(originX, h - 15);
+            vCtx.stroke();
+
+            // Label Sumbu
+            vCtx.fillStyle = '#475569';
+            vCtx.font = 'bold 12px Inter, sans-serif';
+            vCtx.fillText('+X', w - 34, originY - 8);
+            vCtx.fillText('-X', 22, originY - 8);
+            vCtx.fillText('+Y', originX + 8, 28);
+
+            // Hitung koordinat ujung vektor di kanvas (Y kanvas terbalik ke bawah)
+            const endX = originX + fx * scale;
+            const endY = originY - fy * scale;
+
+            // 4. Gambar Garis Putus-Putus Proyeksi (Bayangan)
+            if (Math.abs(fx) > 0.1 && Math.abs(fy) > 0.1) {
+                vCtx.save();
+                vCtx.strokeStyle = '#94a3b8';
+                vCtx.lineWidth = 1.5;
+                vCtx.setLineDash([5, 5]);
+                // Garis tegak dari ujung F ke sumbu X
+                vCtx.beginPath();
+                vCtx.moveTo(endX, endY);
+                vCtx.lineTo(endX, originY);
+                vCtx.stroke();
+                // Garis mendatar dari ujung F ke sumbu Y
+                vCtx.beginPath();
+                vCtx.moveTo(endX, endY);
+                vCtx.lineTo(originX, endY);
+                vCtx.stroke();
+                vCtx.restore();
+            }
+
+            // 5. Gambar Busur Sudut θ
+            if (deg > 0) {
+                const arcRadius = Math.min(38, F * scale * 0.45);
+                vCtx.save();
+                vCtx.fillStyle = 'rgba(79, 70, 229, 0.14)';
+                vCtx.strokeStyle = '#4f46e5';
+                vCtx.lineWidth = 2;
+                vCtx.beginPath();
+                vCtx.moveTo(originX, originY);
+                vCtx.arc(originX, originY, arcRadius, 0, -(deg * Math.PI) / 180, true);
+                vCtx.closePath();
+                vCtx.fill();
+                vCtx.stroke();
+
+                // Teks θ di dekat busur
+                const midRad = ((deg / 2) * Math.PI) / 180;
+                const labelR = arcRadius + 16;
+                vCtx.fillStyle = '#4338ca';
+                vCtx.font = 'bold 12px Inter, sans-serif';
+                vCtx.fillText(`θ=${deg}°`, originX + labelR * Math.cos(midRad) - 14, originY - labelR * Math.sin(midRad));
+                vCtx.restore();
+            }
+
+            // 6. Gambar Panah Komponen Fx (Biru) & Fy (Merah/Rose)
+            if (Math.abs(fx) > 0.05) {
+                drawArrow(vCtx, originX, originY, endX, originY, '#2563eb', 3.5);
+                vCtx.fillStyle = '#1d4ed8';
+                vCtx.font = 'bold 12px Inter, sans-serif';
+                const fxLabelX = originX + (fx * scale) / 2 - 18;
+                vCtx.fillText(`Fx = ${fx.toFixed(1)}N`, fxLabelX, originY + 18);
+            }
+
+            if (Math.abs(fy) > 0.05) {
+                drawArrow(vCtx, originX, originY, originX, endY, '#e11d48', 3.5);
+                vCtx.fillStyle = '#be123c';
+                vCtx.font = 'bold 12px Inter, sans-serif';
+                const fyOffset = fx >= 0 ? -68 : 10;
+                vCtx.fillText(`Fy = ${fy.toFixed(1)}N`, originX + fyOffset, originY - (fy * scale) / 2);
+            }
+
+            // 7. Gambar Panah Vektor Utama F (Hijau Emerald)
+            drawArrow(vCtx, originX, originY, endX, endY, '#059669', 4);
+            // Label F di ujung panah
+            vCtx.fillStyle = '#047857';
+            vCtx.font = 'bold 13px Inter, sans-serif';
+            const fLabelOffsetX = fx >= 0 ? 8 : -58;
+            vCtx.fillText(`F = ${F}N`, endX + fLabelOffsetX, endY - 8);
+
+            // Titik Pangkal
+            vCtx.fillStyle = '#0f172a';
+            vCtx.beginPath();
+            vCtx.arc(originX, originY, 4.5, 0, Math.PI * 2);
+            vCtx.fill();
+        }
+
+        forceSlider.addEventListener('input', updateVectorSimulation);
+        angleSlider.addEventListener('input', updateVectorSimulation);
+
+        // ==========================================
+        // 3. LOGIKA TAB 2: SEGITIGA SIKU-SIKU
+        // ==========================================
+        const triCanvas = document.getElementById('triangleCanvas');
+        const tCtx = triCanvas.getContext('2d');
+        const triAngleSlider = document.getElementById('triAngleSlider');
+
+        const specialTriNotes = {
+            0: {
+                hint: 'Saat sudut 0°, segitiga gepeng rata dengan tanah! Sisi Depan = 0, sehingga <strong>Sin 0° = 0</strong> dan <strong>Cos 0° = 1</strong>.',
+                sinFrac: '0', cosFrac: '1', tanFrac: '0'
+            },
+            30: {
+                hint: 'Sudut 30° adalah sudut istimewa! Sisi Depan panjangnya tepat <strong>setengah dari sisi Miring</strong> (Sin 30° = ½).',
+                sinFrac: '1/2', cosFrac: '½√3', tanFrac: '⅓√3'
+            },
+            37: {
+                hint: 'Sudut 37° adalah segitiga Pythagoras <strong>3 - 4 - 5</strong>! Depan = 3, Samping = 4, Miring = 5. Sering banget keluar di ujian Fisika!',
+                sinFrac: '3/5', cosFrac: '4/5', tanFrac: '3/4'
+            },
+            45: {
+                hint: 'Saat 45°, segitiga jadi sama kaki! Panjang sisi <strong>Depan = Samping</strong>, sehingga Sin 45° = Cos 45° (½√2) dan Tan 45° = 1.',
+                sinFrac: '½√2', cosFrac: '½√2', tanFrac: '1'
+            },
+            53: {
+                hint: 'Sudut 53° adalah kebalikan 37° pada segitiga <strong>3 - 4 - 5</strong>! Sekarang Depan = 4, Samping = 3, Miring = 5.',
+                sinFrac: '4/5', cosFrac: '3/5', tanFrac: '4/3'
+            },
+            60: {
+                hint: 'Pada sudut 60°, sisi Samping panjangnya tepat <strong>setengah dari sisi Miring</strong> (Cos 60° = ½).',
+                sinFrac: '½√3', cosFrac: '1/2', tanFrac: '√3'
+            },
+            90: {
+                hint: 'Saat 90°, garis tegak lurus berdiri penuh! Samping = 0, sehingga <strong>Sin 90° = 1</strong>, <strong>Cos 90° = 0</strong>, dan Tan 90° tak terdefinisi (∞).',
+                sinFrac: '1', cosFrac: '0', tanFrac: 'Tak Terdefinisi'
+            }
+        };
+
+        function setTriAngle(deg) {
+            triAngleSlider.value = deg;
+            updateTriangleSimulation();
+        }
+
+        function updateTriangleSimulation() {
+            const deg = parseInt(triAngleSlider.value, 10);
+            document.getElementById('triAngleDisplay').textContent = deg;
+            document.querySelectorAll('.tri-sync-angle').forEach(el => el.textContent = deg);
+
+            // Gunakan sisi miring = 5 unit agar pas dengan triple 3-4-5 pada 37° dan 53°
+            const hyp = 5.0;
+            const rad = (deg * Math.PI) / 180;
+            let opp = hyp * Math.sin(rad);
+            let adj = hyp * Math.cos(rad);
+
+            if (deg === 37) { opp = 3.0; adj = 4.0; }
+            if (deg === 53) { opp = 4.0; adj = 3.0; }
+            if (deg === 0) { opp = 0.0; adj = 5.0; }
+            if (deg === 90) { opp = 5.0; adj = 0.0; }
+
+            const sinVal = opp / hyp;
+            const cosVal = adj / hyp;
+
+            document.getElementById('sinFormulaDetail').textContent = `Depan (${opp.toFixed(2)}) ÷ Miring (${hyp.toFixed(1)})`;
+            document.getElementById('cosFormulaDetail').textContent = `Samping (${adj.toFixed(2)}) ÷ Miring (${hyp.toFixed(1)})`;
+            document.getElementById('tanFormulaDetail').textContent = `Depan (${opp.toFixed(2)}) ÷ Samping (${adj.toFixed(2)})`;
+
+            document.getElementById('sinValResult').textContent = sinVal.toFixed(2);
+            document.getElementById('cosValResult').textContent = cosVal.toFixed(2);
+
+            if (deg === 90) {
+                document.getElementById('tanValResult').textContent = '∞';
+            } else {
+                document.getElementById('tanValResult').textContent = (opp / adj).toFixed(2);
+            }
+
+            // Update info pecahan & petunjuk jika sudut istimewa
+            const info = specialTriNotes[deg];
+            if (info) {
+                document.getElementById('triHintText').innerHTML = `💡 ${info.hint}`;
+                document.getElementById('sinFracResult').textContent = `pecahan: ${info.sinFrac}`;
+                document.getElementById('cosFracResult').textContent = `pecahan: ${info.cosFrac}`;
+                document.getElementById('tanFracResult').textContent = `pecahan: ${info.tanFrac}`;
+            } else {
+                document.getElementById('triHintText').innerHTML = `💡 Coba bandingkan panjang garis <strong>Merah (Depan)</strong>, <strong>Biru (Samping)</strong>, dan <strong>Hijau (Miring)</strong> saat sudut diubah!`;
+                document.getElementById('sinFracResult').textContent = 'desimal';
+                document.getElementById('cosFracResult').textContent = 'desimal';
+                document.getElementById('tanFracResult').textContent = 'desimal';
+            }
+
+            drawTriangleCanvas(deg, opp, adj, hyp);
+        }
+
+        function resizeTriangleCanvas() {
+            const container = document.getElementById('tri-canvas-container');
+            if (!container || container.clientWidth === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            triCanvas.width = container.clientWidth * dpr;
+            triCanvas.height = container.clientHeight * dpr;
+            tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateTriangleSimulation();
+        }
+
+        function drawTriangleCanvas(deg, opp, adj, hyp) {
+            const w = triCanvas.width / (window.devicePixelRatio || 1);
+            const h = triCanvas.height / (window.devicePixelRatio || 1);
+            tCtx.clearRect(0, 0, w, h);
+
+            // Titik sudut pengamat (A) di kiri bawah
+            const marginX = w * 0.16;
+            const baseY = h * 0.82;
+            const maxSidePx = Math.min(w * 0.65, h * 0.65);
+            const scale = maxSidePx / hyp;
+
+            const ax = marginX;
+            const ay = baseY;
+            const bx = ax + adj * scale; // Sudut siku-siku (B) di kanan bawah
+            const by = baseY;
+            const cx = bx;               // Puncak atas (C)
+            const cy = by - opp * scale;
+
+            // Isi area segitiga transparan
+            if (deg > 0 && deg < 90) {
+                tCtx.fillStyle = 'rgba(99, 102, 241, 0.06)';
+                tCtx.beginPath();
+                tCtx.moveTo(ax, ay);
+                tCtx.lineTo(bx, by);
+                tCtx.lineTo(cx, cy);
+                tCtx.closePath();
+                tCtx.fill();
+
+                // Tanda siku-siku di pojok B
+                const sq = 14;
+                tCtx.strokeStyle = '#64748b';
+                tCtx.lineWidth = 1.5;
+                tCtx.strokeRect(bx - sq, by - sq, sq, sq);
+            }
+
+            // 1. Gambar Sisi SAMPING (Biru)
+            if (adj > 0.05) {
+                tCtx.strokeStyle = '#2563eb';
+                tCtx.lineWidth = 5;
+                tCtx.lineCap = 'round';
+                tCtx.beginPath();
+                tCtx.moveTo(ax, ay);
+                tCtx.lineTo(bx, by);
+                tCtx.stroke();
+
+                tCtx.fillStyle = '#1d4ed8';
+                tCtx.font = 'bold 12px Inter, sans-serif';
+                tCtx.fillText(`SAMPING (${adj.toFixed(1)})`, (ax + bx) / 2 - 42, by + 22);
+            }
+
+            // 2. Gambar Sisi DEPAN (Merah/Rose)
+            if (opp > 0.05) {
+                tCtx.strokeStyle = '#e11d48';
+                tCtx.lineWidth = 5;
+                tCtx.lineCap = 'round';
+                tCtx.beginPath();
+                tCtx.moveTo(bx, by);
+                tCtx.lineTo(cx, cy);
+                tCtx.stroke();
+
+                tCtx.fillStyle = '#be123c';
+                tCtx.font = 'bold 12px Inter, sans-serif';
+                tCtx.fillText(`DEPAN (${opp.toFixed(1)})`, bx + 10, (by + cy) / 2 + 4);
+            }
+
+            // 3. Gambar Sisi MIRING (Hijau Emerald)
+            tCtx.strokeStyle = '#059669';
+            tCtx.lineWidth = 5;
+            tCtx.lineCap = 'round';
+            tCtx.beginPath();
+            tCtx.moveTo(ax, ay - (deg === 0 ? 3 : 0));
+            tCtx.lineTo(cx, cy - (deg === 0 ? 3 : 0));
+            tCtx.stroke();
+
+            tCtx.fillStyle = '#047857';
+            tCtx.font = 'bold 12px Inter, sans-serif';
+            const midMx = (ax + cx) / 2;
+            const midMy = (ay + cy) / 2;
+            tCtx.fillText(`MIRING (${hyp.toFixed(1)})`, midMx - 75, midMy - 10);
+
+            // 4. Gambar Busur Sudut θ & Ikon Mata Pengamat di Titik A
+            if (deg > 0) {
+                const arcR = 34;
+                tCtx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+                tCtx.strokeStyle = '#d97706';
+                tCtx.lineWidth = 2;
+                tCtx.beginPath();
+                tCtx.moveTo(ax, ay);
+                tCtx.arc(ax, ay, arcR, 0, -(deg * Math.PI) / 180, true);
+                tCtx.closePath();
+                tCtx.fill();
+                tCtx.stroke();
+            }
+
+            // Titik & Label Mata Pengamat
+            tCtx.fillStyle = '#1e293b';
+            tCtx.beginPath();
+            tCtx.arc(ax, ay, 6, 0, Math.PI * 2);
+            tCtx.fill();
+
+            tCtx.font = 'bold 12px Inter, sans-serif';
+            tCtx.fillStyle = '#b45309';
+            tCtx.fillText(`👁️ Sudut θ = ${deg}°`, ax - 28, ay + 22);
+        }
+
+        triAngleSlider.addEventListener('input', updateTriangleSimulation);
+
+        // ==========================================
+        // 4. LOGIKA TAB 3: TABEL SUDUT & MODE HAFALAN
+        // ==========================================
+        const trigTableData = [
+            {
+                func: 'SIN (θ)',
+                colorClass: 'text-rose-700 bg-rose-50/70',
+                values: [
+                    { main: '0', sub: '' },
+                    { main: '½', sub: '0,5' },
+                    { main: '3/5', sub: '0,6', highlight: true },
+                    { main: '½√2', sub: '≈ 0,71' },
+                    { main: '4/5', sub: '0,8', highlight: true },
+                    { main: '½√3', sub: '≈ 0,87' },
+                    { main: '1', sub: '' }
+                ]
+            },
+            {
+                func: 'COS (θ)',
+                colorClass: 'text-blue-700 bg-blue-50/70',
+                values: [
+                    { main: '1', sub: '' },
+                    { main: '½√3', sub: '≈ 0,87' },
+                    { main: '4/5', sub: '0,8', highlight: true },
+                    { main: '½√2', sub: '≈ 0,71' },
+                    { main: '3/5', sub: '0,6', highlight: true },
+                    { main: '½', sub: '0,5' },
+                    { main: '0', sub: '' }
+                ]
+            },
+            {
+                func: 'TAN (θ)',
+                colorClass: 'text-purple-700 bg-purple-50/70',
+                values: [
+                    { main: '0', sub: '' },
+                    { main: '⅓√3', sub: '1/√3' },
+                    { main: '3/4', sub: '0,75', highlight: true },
+                    { main: '1', sub: '' },
+                    { main: '4/3', sub: '≈ 1,33', highlight: true },
+                    { main: '√3', sub: '≈ 1,73' },
+                    { main: '∞', sub: 'Tak Terdefinisi' }
+                ]
+            }
+        ];
+
+        let isMemoryMode = false;
+
+        function renderTrigTable() {
+            const tbody = document.getElementById('trigTableBody');
+            tbody.innerHTML = '';
+
+            trigTableData.forEach((row, rIdx) => {
+                const tr = document.createElement('tr');
+
+                // Kolom Nama Fungsi (Sticky di kiri)
+                const th = document.createElement('td');
+                th.className = `py-4 px-3 text-left font-extrabold sticky left-0 z-10 border-r border-slate-200 ${row.colorClass}`;
+                th.textContent = row.func;
+                tr.appendChild(th);
+
+                // Kolom Nilai Sudut
+                row.values.forEach((cell, cIdx) => {
+                    const td = document.createElement('td');
+                    const baseBg = cell.highlight ? 'bg-amber-50/60' : 'bg-white';
+                    td.className = `py-3 px-2 border-r border-slate-100 transition-all select-none ${baseBg}`;
+                    td.dataset.revealed = (!isMemoryMode).toString();
+
+                    if (isMemoryMode) {
+                        td.classList.add('cursor-pointer', 'hover:bg-indigo-50');
+                        td.innerHTML = `
+                            <div class="inline-flex items-center justify-center w-11 h-10 rounded-xl bg-slate-200 text-slate-600 font-extrabold text-sm shadow-inner">
+                                ?
+                            </div>
+                        `;
+                        td.onclick = function () {
+                            if (this.dataset.revealed === 'false') {
+                                this.dataset.revealed = 'true';
+                                this.classList.remove('cursor-pointer', 'hover:bg-indigo-50');
+                                this.innerHTML = formatCellContent(cell);
+                            }
+                        };
+                    } else {
+                        td.innerHTML = formatCellContent(cell);
+                    }
+
+                    tr.appendChild(td);
+                });
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function formatCellContent(cell) {
+            return `
+                <div class="font-extrabold text-slate-800 text-sm sm:text-base">${cell.main}</div>
+                ${cell.sub ? `<div class="text-[11px] font-medium text-slate-500 mt-0.5">${cell.sub}</div>` : ''}
+            `;
+        }
+
+        function toggleMemoryMode() {
+            isMemoryMode = !isMemoryMode;
+            const btn = document.getElementById('toggleMemoryBtn');
+            const icon = document.getElementById('memoryBtnIcon');
+            const text = document.getElementById('memoryBtnText');
+            const banner = document.getElementById('memoryBanner');
+
+            if (isMemoryMode) {
+                btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+                btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                icon.textContent = '👀';
+                text.textContent = 'Tampilkan Semua Angka';
+                banner.classList.remove('hidden');
+            } else {
+                btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+                btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                icon.textContent = '🙈';
+                text.textContent = 'Aktifkan Mode Hafalan';
+                banner.classList.add('hidden');
+            }
+
+            renderTrigTable();
+        }
+
+        function revealAllCells() {
+            if (isMemoryMode) {
+                toggleMemoryMode();
+            }
+        }
+
+        // ==========================================
+        // 5. INISIALISASI SAAT HALAMAN DIMUAT
+        // ==========================================
+        window.addEventListener('resize', () => {
+            if (currentTab === 1) resizeVectorCanvas();
+            if (currentTab === 2) resizeTriangleCanvas();
+        });
+
+        window.onload = function () {
+            renderTrigTable();
+            resizeVectorCanvas();
+        };
+    </script>
+</body>
+</html>
